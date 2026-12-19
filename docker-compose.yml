@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    ports: ["8000:8000"]
+    volumes: ["./backend/data:/app/data"]
+  web:
+    build: ./frontend
+    environment:
+      - BACKEND_URL=http://api:8000
+    ports: ["3000:3000"]
+    depends_on: [api]

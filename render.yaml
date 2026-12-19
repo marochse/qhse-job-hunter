@@ -1,0 +1,25 @@
+# Render Blueprint: backend API (free plan sleeps when idle). Frontend goes on Vercel.
+services:
+  - type: web
+    name: qhse-job-hunter-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL      # Supabase connection string: postgresql+psycopg://...
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CORS_ORIGINS      # your Vercel URL, e.g. https://qhse-job-hunter.vercel.app
+        sync: false
+      - key: OWNER_EMAIL       # your login e-mail (first start only, then delete)
+        sync: false
+      - key: OWNER_PASSWORD    # min 12 characters (first start only, then delete)
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
