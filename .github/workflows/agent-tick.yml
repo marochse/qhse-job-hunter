@@ -1,0 +1,19 @@
+
+# Wakes the API and runs one agent cycle every 6 hours (free GitHub Actions). Needs the repository secret CRON_TOKEN.
+name: agent-tick
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Trigger an agent cycle
+        env:
+          CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 150 --retry 3 --retry-delay 20 --retry-all-errors \
+            -X POST "https://qhse-job-hunter-api.onrender.com/agent/tick" -H "X-Cron-Token: $CRON_TOKEN"
+ 
